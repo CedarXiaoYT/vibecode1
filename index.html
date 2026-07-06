@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>走出进食障碍 · 综合康复资源站</title>
+<style>
+:root {
+  --sage-dark: #3a5a40;
+  --sage-mid: #588157;
+  --sage: #a3b18a;
+  --sage-light: #dad7cd;
+  --cream: #fefae0;
+  --cream-light: #fffdf7;
+  --warm: #e9c46a;
+  --warm-dark: #b8860b;
+  --rose: #e07a5f;
+  --rose-light: #f4d0c5;
+  --lavender: #cdb4db;
+  --lavender-light: #f3e8f7;
+  --sky: #8ecae6;
+  --sky-light: #e0f2fa;
+  --red-light: #fce4ec;
+  --red: #c62828;
+  --text: #2d2d2d;
+  --text-soft: #5c5c5c;
+  --text-muted: #8a8a8a;
+  --white: #ffffff;
+  --border: #e8e4d9;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.05);
+  --shadow: 0 3px 16px rgba(0,0,0,0.07);
+  --shadow-lg: 0 6px 28px rgba(0,0,0,0.10);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --transition: 0.25s ease;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  font-family: var(--font);
+  background: var(--cream-light);
+  color: var(--text);
+  line-height: 1.78;
+  font-size: 16px;
+  min-height: 100vh;
+}
+a { color: var(--sage-dark); text-decoration: none; transition: var(--transition); }
+a:hover { color: var(--sage-mid); text-decoration: underline; }
+
+/* Navbar */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.94); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 64px;
+}
+.navbar .logo { font-weight: 800; font-size: 1.05rem; color: var(--sage-dark); white-space: nowrap; }
+.navbar nav { display: flex; gap: 1px; flex-wrap: wrap; justify-content: flex-end; }
+.navbar nav a {
+  padding: 8px 14px; border-radius: 20px; font-size: 0.84rem;
+  color: var(--text-soft); transition: var(--transition); white-space: nowrap; cursor: pointer;
+}
+.navbar nav a:hover, .navbar nav a.active { background: var(--sage-light); color: var(--sage-dark); }
+.menu-btn { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--sage-dark); }
+
+/* Hero — 筛选入口 */
+.hero {
+  background: linear-gradient(160deg, var(--lavender-light) 0%, var(--cream) 40%, var(--sky-light) 100%);
+  text-align: center; padding: 64px 24px 56px;
+}
+.hero h1 { font-size: 2.3rem; color: var(--sage-dark); margin-bottom: 8px; letter-spacing: 1.5px; }
+.hero .subtitle { font-size: 1.05rem; color: var(--text-soft); max-width: 680px; margin: 0 auto 24px; }
+
+/* Filter area */
+.filter-wrap {
+  max-width: 760px; margin: 0 auto;
+  background: rgba(255,255,255,0.72); border-radius: var(--radius);
+  padding: 32px 28px 28px; border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.filter-wrap .filter-intro {
+  text-align: center; font-size: 0.95rem; color: var(--text-soft);
+  margin-bottom: 24px; line-height: 1.7;
+}
+.filter-wrap .filter-intro strong { color: var(--sage-dark); }
+.filter-q { margin-bottom: 22px; }
+.filter-q .q-label {
+  font-size: 0.93rem; font-weight: 700; color: var(--sage-dark);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+}
+.filter-q .q-label .q-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--sage); color: white; font-size: 0.78rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-option {
+  padding: 8px 16px; border-radius: 20px; border: 1.5px solid var(--border);
+  background: var(--white); font-size: 0.85rem; color: var(--text-soft);
+  cursor: pointer; transition: var(--transition); user-select: none;
+  font-family: var(--font);
+}
+.filter-option:hover { border-color: var(--sage); background: var(--sage-light); }
+.filter-option.selected {
+  border-color: var(--sage-dark); background: var(--sage-dark);
+  color: white; font-weight: 600;
+}
+.filter-submit {
+  display: block; margin: 28px auto 0;
+  padding: 12px 48px; border: none; border-radius: 28px;
+  background: linear-gradient(135deg, var(--sage-dark), var(--sage-mid));
+  color: white; font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+  font-family: var(--font); letter-spacing: 0.5px;
+}
+.filter-submit:hover {
+  background: linear-gradient(135deg, var(--sage-mid), var(--sage-dark));
+  transform: translateY(-1px); box-shadow: var(--shadow-lg);
+}
+
+/* Category wrapper */
+.category-wrapper {
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+
+/* Main Container */
+.container { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
+
+/* Category Header */
+.category-header {
+  padding: 36px 0 12px; border-bottom: 2px dashed var(--sage-light);
+  margin-bottom: 28px;
+}
+.category-header h2 {
+  font-size: 1.55rem; color: var(--sage-dark); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 10px;
+}
+.category-header .icon { font-size: 1.4rem; }
+.category-header p { color: var(--text-soft); font-size: 0.93rem; }
+
+/* Sub-section within category */
+.sub-section { padding: 32px 0; }
+.sub-section:first-of-type { padding-top: 0; }
+.sub-section-divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 0 0 28px 0;
+}
+.sub-section-title {
+  font-size: 1.25rem; color: var(--sage-mid); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sub-section-title .sub-icon { font-size: 1.1rem; }
+
+/* Cards */
+.card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 24px 28px; margin-bottom: 18px;
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.card h3 { color: var(--sage-dark); margin-bottom: 10px; font-size: 1.08rem; }
+.card h4 { color: var(--sage-mid); margin: 14px 0 6px; font-size: 0.98rem; }
+.card ul, .card ol { padding-left: 22px; margin-top: 6px; }
+.card li { margin-bottom: 5px; font-size: 0.91rem; color: var(--text-soft); }
+.card p { font-size: 0.91rem; color: var(--text-soft); margin-bottom: 8px; }
+.card a sup { font-size: 0.7rem; color: var(--sage-mid); }
+
+.card.warm { border-left: 4px solid var(--warm); }
+.card.lavender { border-left: 4px solid var(--lavender); }
+.card.sky { border-left: 4px solid var(--sky); }
+.card.rose { border-left: 4px solid var(--rose); }
+.card.sage { border-left: 4px solid var(--sage); }
+
+/* Strategy Grid */
+.strategy-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.strategy-card {
+  background: var(--white); border-radius: var(--radius); padding: 22px 24px;
+  box-shadow: var(--shadow); border-top: 3px solid var(--sage);
+  transition: var(--transition);
+}
+.strategy-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.strategy-card .strat-num {
+  display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--sage-light); color: var(--sage-dark); text-align: center;
+  line-height: 28px; font-weight: 700; font-size: 0.82rem; margin-bottom: 10px;
+}
+.strategy-card h4 { color: var(--sage-dark); font-size: 1rem; margin-bottom: 8px; }
+.strategy-card p { font-size: 0.87rem; color: var(--text-soft); line-height: 1.65; }
+
+/* Checklist styling */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  padding: 12px 16px 12px 42px; margin-bottom: 10px;
+  background: var(--white); border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm); position: relative;
+  font-size: 0.91rem; color: var(--text-soft); cursor: pointer;
+  transition: var(--transition); user-select: none;
+}
+.checklist li::before {
+  content: ''; position: absolute; left: 14px; top: 14px;
+  width: 20px; height: 20px; border: 2px solid var(--sage);
+  border-radius: 4px; transition: var(--transition);
+}
+.checklist li.checked { background: #f0faf0; color: var(--sage-dark); }
+.checklist li.checked::before {
+  background: var(--sage-mid); border-color: var(--sage-mid);
+  content: '✓'; color: white; font-size: 0.75rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.checklist li.warn { border-left: 3px solid var(--rose); }
+.checklist li.warn.checked { background: #fff5f3; }
+
+/* Recipe Grid */
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.recipe-card {
+  background: var(--white); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.recipe-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.recipe-img {
+  height: 100px; display: flex; align-items: center; justify-content: center;
+  font-size: 2.8rem;
+}
+.recipe-img.breakfast { background: linear-gradient(135deg, #fff8e7, #ffe8c0); }
+.recipe-img.lunch { background: linear-gradient(135deg, #f0faf4, #d8f3dc); }
+.recipe-img.snack { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+.recipe-img.supp { background: linear-gradient(135deg, #e8f0fe, #c5d9f5); }
+.recipe-body { padding: 14px 20px 18px; }
+.recipe-body h3 { font-size: 1rem; color: var(--sage-dark); margin-bottom: 6px; }
+.recipe-body .meal-tag {
+  display: inline-block; padding: 2px 10px; border-radius: 10px;
+  font-size: 0.74rem; background: var(--sage-light); color: var(--sage-dark); margin-bottom: 8px;
+}
+.recipe-body p { font-size: 0.85rem; color: var(--text-soft); margin-bottom: 4px; }
+.recipe-macros { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.recipe-macros span { padding: 3px 9px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; }
+.m-kcal { background: #fff3e0; color: var(--warm-dark); }
+.m-protein { background: #e8f5e9; color: var(--sage-dark); }
+.m-carb { background: #fff8e1; color: #e65100; }
+.m-fat { background: #fce4ec; color: #c62828; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table {
+  width: 100%; border-collapse: collapse; background: var(--white);
+  border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm);
+  font-size: 0.88rem;
+}
+thead { background: var(--sage-light); }
+th {
+  padding: 11px 14px; text-align: left; font-weight: 600;
+  color: var(--sage-dark); white-space: nowrap;
+}
+td { padding: 10px 13px; border-bottom: 1px solid var(--border); color: var(--text-soft); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafaf5; }
+
+/* Alert boxes */
+.alert {
+  padding: 14px 18px; border-radius: var(--radius-sm); margin: 14px 0;
+  font-size: 0.9rem; line-height: 1.65;
+}
+.alert-info { background: #e3f2fd; border-left: 4px solid var(--sky); color: #0d47a1; }
+.alert-warning { background: #fff8e1; border-left: 4px solid var(--warm); color: #6d4c00; }
+.alert-danger { background: var(--red-light); border-left: 4px solid var(--red); color: #7f0000; }
+.alert-compassion {
+  background: linear-gradient(135deg, var(--lavender-light), var(--rose-light));
+  border-left: 4px solid var(--lavender); color: #4a2c5e;
+  font-size: 0.95rem;
+}
+
+/* Timeline */
+.timeline { position: relative; padding-left: 34px; }
+.timeline::before {
+  content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(to bottom, var(--sage), var(--warm), var(--rose), var(--sage-dark));
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative; margin-bottom: 26px; background: var(--white);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px;
+}
+.timeline-item::before {
+  content: ''; position: absolute; left: -25px; top: 22px;
+  width: 14px; height: 14px; border-radius: 50%; background: var(--sage);
+  border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--sage);
+}
+.timeline-item:nth-child(2)::before { background: var(--warm); box-shadow: 0 0 0 2px var(--warm); }
+.timeline-item:nth-child(3)::before { background: var(--rose); box-shadow: 0 0 0 2px var(--rose); }
+.timeline-item:nth-child(4)::before { background: var(--sage-dark); box-shadow: 0 0 0 2px var(--sage-dark); }
+.timeline-item .phase-badge {
+  display: inline-block; padding: 3px 14px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+  background: var(--sage-light); color: var(--sage-dark);
+}
+.timeline-item h4 { font-size: 0.98rem; margin-bottom: 3px; color: var(--text); }
+.timeline-item .phase-time { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; }
+.timeline-item ul { padding-left: 18px; }
+.timeline-item li { font-size: 0.87rem; color: var(--text-soft); margin-bottom: 3px; }
+
+/* BMI Calculator */
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.calc-grid label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--text-soft); gap: 4px; }
+.calc-grid input, .calc-grid select {
+  padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-xs);
+  font-size: 0.95rem; font-family: var(--font); background: var(--white); transition: var(--transition);
+}
+.calc-grid input:focus, .calc-grid select:focus {
+  outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-light);
+}
+.calc-btn {
+  padding: 11px 32px; background: var(--sage-dark); color: white; border: none;
+  border-radius: var(--radius-xs); font-size: 0.95rem; font-family: var(--font);
+  cursor: pointer; transition: var(--transition); font-weight: 600;
+}
+.calc-btn:hover { background: var(--sage-mid); }
+.bmi-gauge {
+  position: relative; height: 28px; border-radius: 14px; margin: 18px 0 8px;
+  background: linear-gradient(to right, #d62828 0%, #d62828 13%, #e07a5f 13%, #e07a5f 27%, #e9c46a 27%, #e9c46a 38%, #588157 38%, #588157 58%, #588157 58%, #588157 78%, #e9c46a 78%, #e9c46a 88%, #d62828 88%, #d62828 100%);
+}
+.bmi-marker {
+  position: absolute; top: -6px; width: 3px; height: 40px;
+  background: var(--text); border-radius: 2px; transition: left 0.6s ease;
+}
+.bmi-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); padding: 0 4px; }
+.result-box {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px; margin-top: 16px;
+}
+.result-card {
+  background: var(--white); border-radius: var(--radius-sm); padding: 16px 18px;
+  box-shadow: var(--shadow-sm); border-left: 4px solid var(--sage);
+}
+.result-card.warn { border-left-color: var(--warm); }
+.result-card.danger { border-left-color: var(--red); }
+.result-card h5 { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; }
+.result-card .val { font-size: 1.5rem; font-weight: 700; color: var(--sage-dark); }
+.result-card .sub { font-size: 0.8rem; color: var(--text-soft); margin-top: 2px; }
+
+/* Quote block */
+.quote-block {
+  background: linear-gradient(135deg, var(--lavender-light), var(--cream));
+  border-radius: var(--radius); padding: 28px 32px; margin: 24px 0;
+  font-size: 1.05rem; color: var(--sage-dark); text-align: center; font-style: italic;
+  box-shadow: var(--shadow);
+}
+.quote-block .attribution { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; font-style: normal; }
+
+/* Footer */
+.site-footer {
+  background: var(--sage-dark); color: rgba(255,255,255,0.85);
+  text-align: center; padding: 42px 24px; font-size: 0.9rem; margin-top: 40px;
+}
+.site-footer strong { color: white; }
+.site-footer a { color: var(--sage-light); }
+.site-footer .disclaimer {
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.82rem; line-height: 1.7; max-width: 700px; margin-left: auto; margin-right: auto;
+}
+
+/* Source refs */
+.source-ref { font-size: 0.78rem; color: var(--text-muted); margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.source-ref a { color: var(--text-muted); font-size: 0.78rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar nav { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--border); padding: 8px 0; z-index: 99; }
+  .navbar nav.open { display: flex; }
+  .menu-btn { display: block; }
+  .hero h1 { font-size: 1.6rem; }
+  .filter-options { flex-direction: column; }
+  .filter-option { text-align: center; }
+  .strategy-grid { grid-template-columns: 1fr; }
+  .recipe-grid { grid-template-columns: 1fr; }
+  .category-header h2 { font-size: 1.3rem; }
+  .result-box { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .result-box { grid-template-columns: 1fr; }
+  .calc-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Page system */
+.page-content { display: none; }
+.page-content.active { display: block; }
+
+/* Nav hidden mode for page A */
+.navbar.page-a nav { display: none !important; }
+.navbar.page-a .menu-btn { display: none !important; }
+
+/* Re-filter button styling */
+.re-filter-btn {
+  background: var(--rose-light) !important;
+  color: var(--rose) !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--rose) !important;
+  cursor: pointer;
+}
+.re-filter-btn:hover {
+  background: var(--rose) !important;
+  color: white !important;
+}
+
+/* Author bio in footer */
+.author-bio {
+  max-width: 680px;
+  margin: 20px auto;
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.85;
+  text-align: left;
+  color: rgba(255,255,255,0.75);
+}
+.author-bio strong {
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Remove old filter highlight/dim styles */
+
+/* Responsive: hide nav menu button on page A */
+@media (max-width: 768px) {
+  .navbar.page-a .menu-btn { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">走出进食障碍 · 综合康复资源站</div>
+  <button class="menu-btn" onclick="document.querySelector('.navbar nav').classList.toggle('open')">☰</button>
+  <nav>
+    <a data-target="category-understand">认识ED</a>
+    <a data-target="category-nutrition">营养康复</a>
+    <a data-target="category-psychology">心理重建</a>
+    <a data-target="category-support">支持网络</a>
+    <a class="re-filter-btn" onclick="goToPageA()">重新筛选</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero-top">
+  <h1>走出进食障碍</h1>
+  <p class="subtitle">一个面向中国及华裔进食障碍患者和家人朋友的综合性康复资源站</p>
+
+  <div class="filter-wrap" id="filterWrap">
+    <div class="filter-intro">
+      <p><strong>不管你是谁、走到了哪一步——欢迎你。</strong></p>
+      <p style="font-size:0.9rem;margin-top:6px;">回答以下 3 个问题，帮你快速定位最需要的内容——</p>
+    </div>
+
+    <!-- 问题1：康复阶段 -->
+    <div class="filter-q" data-q="stage">
+      <div class="q-label"><span class="q-num">1</span> 你现在处在康复的哪个阶段？</div>
+      <div class="filter-options">
+        <span class="filter-option" data-value="suspect">还没确诊，只是怀疑</span>
+        <span class="filter-option" data-value="newly_diagnosed">刚确诊，正在了解</span>
+        <span class="filter-option" data-value="hospitalized">正在住院治疗</span>
+        <span class="filter-option" data-value="post_discharge">出院后恢复中</span>
+        <span class="filter-option" data-value="maintenance">维持巩固期</span>
+      </div>
+    </div>
+
+    <!-- 问题2：身份 -->
+    <div class="filter-q" data-q="identity">
+      <div class="q-label"><span class="q-num">2</span> 你是？</div>
+      <div class="filter-options">
+        <span class="filter-option" data-value="patient">患者本人</span>
+        <span class="filter-option" data-value="family">家人或朋友</span>
+      </div>
+    </div>
+
+    <!-- 问题3：需求 -->
+    <div class="filter-q" data-q="need">
+      <div class="q-label"><span class="q-num">3</span> 你最想找到什么？</div>
+      <div class="filter-options">
+        <span class="filter-option" data-value="what_is_ed">了解进食障碍是什么</span>
+        <span class="filter-option" data-value="nutrition_plan">营养方案和食谱</span>
+        <span class="filter-option" data-value="psych_support">心理支持和行为策略</span>
+        <span class="filter-option" data-value="family_support">家庭支持和外部资源</span>
+        <span class="filter-option selected" data-value="all">全部都想看（默认）</span>
+      </div>
+    </div>
+
+    <button class="filter-submit" id="filterSubmit" onclick="applyFilter()">开始探索 →</button>
+  </div>
+</section>
+
+<!-- ===== PAGE B: 认识ED ===== -->
+<div class="page-content" id="page-B">
+<div class="category-wrapper" id="category-understand">
+<div class="container">
+  <div class="category-header">
+    <h2><span class="icon">📖</span>认识ED</h2>
+    <p>理解它，是走出它的第一步——从疾病认知到康复时间线，再到实用计算工具。</p>
+  </div>
+
+  <!-- 子区：认识进食障碍 -->
+  <div class="sub-section" id="understanding">
+    <div class="sub-section-title"><span class="sub-icon">📖</span>认识进食障碍</div>
+    <div class="card sage">
+      <h3>什么是进食障碍？</h3>
+      <p>进食障碍（Eating Disorders）是一组以异常进食行为为核心特征的精神心理疾病，包括神经性厌食症（Anorexia Nervosa）、神经性贪食症（Bulimia Nervosa）、暴食障碍（Binge Eating Disorder）、回避性/限制性摄食障碍（ARFID）等。它和挑食没关系，和意志力没关系，和"作"也没关系——这是一种需要专业治疗的疾病。<sup><a href="#ref1">[1]</a></sup></p>
+    </div>
+
+    <div class="alert alert-compassion">
+      <strong>如果你正在犹豫要不要去医院：</strong>很多人在走进诊室前都犹豫了好几个月甚至好几年，一直在否定自己。这太正常了。但越早干预，康复的可能性越大。中国的北京大学第六医院和上海市精神卫生中心都有专门的进食障碍诊疗中心。你不需要"病得足够严重"才有资格求助——任何程度的不适都值得被认真对待。
+    </div>
+
+    <div class="card">
+      <h3>常见类型速览</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>类型</th><th>核心特征</th><th>常见误解</th></tr></thead>
+        <tbody>
+          <tr><td><strong>神经性厌食症</strong></td><td>显著低体重、极度害怕增重、身体形象扭曲</td><td>"就是不想吃饭而已"——实际上涉及复杂的神经生物学和心理学机制</td></tr>
+          <tr><td><strong>神经性贪食症</strong></td><td>反复暴食发作后伴随代偿行为（催吐、泻药、过度运动等）</td><td>"自制力差"——实际上暴食是身体对长期限制的生理反弹</td></tr>
+          <tr><td><strong>暴食障碍</strong></td><td>反复暴食但不伴有规律性代偿行为</td><td>"就是管不住嘴"——同样与情绪调节、限制-暴食循环密切相关</td></tr>
+          <tr><td><strong>ARFID</strong></td><td>因感官敏感、低食欲或恐惧进食后果而限制食物摄入</td><td>"挑食而已"——可能导致严重营养不良和生长发育迟缓</td></tr>
+          <tr><td><strong>非典型进食障碍</strong></td><td>不符合以上典型诊断标准但同样严重影响生活</td><td>"不算病"——同样需要专业帮助</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-ref">来源：<a href="https://www.nice.org.uk/guidance/ng69" target="_blank">NICE Guideline NG69</a> · <a href="https://psychiatry.org/psychiatrists/practice/clinical-practice-guidelines" target="_blank">APA实践指南</a></div>
+    </div>
+
+    <div class="alert alert-danger">
+      <strong>危险信号——何时需要立即就医：</strong>
+      <ul style="margin-top:8px;padding-left:18px;">
+        <li>体重持续下降且 BMI 降至极低水平</li>
+        <li>拒绝所有进食或饮水超过 24 小时</li>
+        <li>出现自伤或自杀念头</li>
+        <li>频繁晕厥、严重头晕或心悸</li>
+        <li>剧烈腹痛、呕血或便血</li>
+        <li>电解质严重紊乱</li>
+        <li>心率持续偏低或血压显著下降</li>
+      </ul>
+      <p style="margin-top:8px;font-size:0.85rem;">出现以上任一情况，请立即前往综合医院急诊或联系主治医生。</p>
+    </div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：康复阶段时间线 -->
+  <div class="sub-section" id="timeline">
+    <div class="sub-section-title"><span class="sub-icon">⏱️</span>康复阶段与时间线</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:20px;">康复需要数月至数年。了解阶段有助于降低焦虑、建立预期。<sup><a href="#ref2">[2]</a></sup></p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="phase-badge">第一阶段 · 第 1 周</span>
+        <h4>评估与准备</h4>
+        <p class="phase-time">核心目标：完成身体评估，建立支持框架</p>
+        <ul>
+          <li>就医完成基础检查（BMI、血常规、电解质、心电图）</li>
+          <li>开始记录饮食日志（时间、食物、量、情绪）</li>
+          <li>移除家中体重秤，停止每日称重</li>
+          <li>与家人坦诚沟通康复计划</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <span class="phase-badge">第二阶段 · 第 2-8 周</span>
+        <h4>营养重建</h4>
+        <p class="phase-time">核心目标：打破饥饿循环，重建进食节律</p>
+        <ul>
+          <li>以肠内营养补充剂（安素/能全力等）起步，稳定能量摄入</li>
+          <li>逐步引入固体食物，从软食过渡到正常质地</li>
+          <li>严格执行六餐制，定时定量，每餐时限 30 分钟</li>
+          <li>饭后静坐 30 分钟，严禁立即运动或补偿行为</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <span class="phase-badge">第三阶段 · 第 9-16 周</span>
+        <h4>体重恢复</h4>
+        <p class="phase-time">核心目标：持续增重至目标体重范围</p>
+        <ul>
+          <li>增重目标约 0.5-1 kg/周，不过快也不过慢</li>
+          <li>热量随体重增长逐步增加，确保正向能量平衡</li>
+          <li>减少对营养剂的依赖，建立规律进食节奏</li>
+          <li>开始尝试轻度社交饮食场景</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <span class="phase-badge">第四阶段 · 第 17 周起</span>
+        <h4>维持巩固</h4>
+        <p class="phase-time">核心目标：稳定体重，恢复正常饮食生活</p>
+        <ul>
+          <li>达到目标体重后维持 6 个月以上</li>
+          <li>逐渐增加食物多样性，减少食物恐惧</li>
+          <li>恢复正常社交饮食，参与聚餐、节日等场景</li>
+          <li>建立长期预防复发策略，定期随访</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:20px;">
+      <strong>关于体重恢复时间线：</strong>研究显示，多数患者首次体重恢复需要 3-6 个月，完全恢复代谢和激素平衡需要 1-2 年。体重恢复不等于完全康复——心理层面的重建往往需要更长时间。<sup><a href="#ref2">[2]</a></sup> 北京协和医院建议以发病前体重为恢复目标，允许±5%的波动区间，避免刻板追求"标准 BMI"。<sup><a href="#ref3">[3]</a></sup>
+    </div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：BMI计算器 -->
+  <div class="sub-section" id="calc">
+    <div class="sub-section-title"><span class="sub-icon">🔢</span>BMI 及营养需求计算器</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">基于 Mifflin-St Jeor 公式和临床方案，含安素勺数换算。</p>
+    <div class="card">
+      <div class="calc-grid">
+        <label>身高 (cm)<input type="number" id="height" placeholder="165" step="0.1" min="100" max="250"></label>
+        <label>体重 (kg)<input type="number" id="weight" placeholder="42" step="0.1" min="20" max="300"></label>
+        <label>年龄<input type="number" id="age" placeholder="20" min="10" max="120"></label>
+        <label>性别<select id="gender"><option value="female">女性</option><option value="male">男性</option></select></label>
+        <label>活动水平<select id="activity"><option value="1.2">卧床/极少</option><option value="1.375" selected>轻度</option><option value="1.55">中度</option><option value="1.725">活跃</option></select></label>
+      </div>
+      <button class="calc-btn" onclick="calculateBMI()">计算康复参数</button>
+
+      <div class="bmi-gauge"><div class="bmi-marker" id="bmiMarker" style="left: 0%"></div></div>
+      <div class="bmi-labels"><span>8</span><span>12</span><span>13</span><span>15</span><span>16</span><span>17</span><span>18.5</span><span>24</span><span>28</span><span>40</span></div>
+
+      <div class="result-box" id="resultBox"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- end page-B -->
+
+<!-- ===== PAGE C: 营养康复 ===== -->
+<div class="page-content" id="page-C">
+<div class="category-wrapper" id="category-nutrition">
+<div class="container">
+  <div class="category-header">
+    <h2><span class="icon">🍽️</span>营养康复</h2>
+    <p>从营养重建指南到实操食谱，基于北医六院与上海精卫临床实践，融合 NICE、APA 等国际指南。</p>
+  </div>
+
+  <!-- 子区：营养重建指南 -->
+  <div class="sub-section" id="nutrition">
+    <div class="sub-section-title"><span class="sub-icon">🍽️</span>营养重建指南</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">基于北医六院与上海精卫临床实践，融合 NICE、APA 等国际指南。<sup><a href="#ref4">[4]</a></sup></p>
+
+    <div class="card">
+      <h3>六餐制定时定量</h3>
+      <p>六餐制是进食障碍营养康复的核心手段——通过高频次、定时定量的进食模式，稳定血糖、减少饥饿恐慌、重建饥饿-饱腹感知。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>餐次</th><th>参考时间</th><th>内容建议</th><th>热量参考</th></tr></thead>
+        <tbody>
+          <tr><td>早餐</td><td>7:00-8:00</td><td>主食 + 蛋 + 奶</td><td>350-500 kcal</td></tr>
+          <tr><td>早加餐</td><td>9:30-10:00</td><td>水果/坚果/安素 1 杯</td><td>150-250 kcal</td></tr>
+          <tr><td>午餐</td><td>11:30-12:30</td><td>荤 + 素 + 主食</td><td>500-700 kcal</td></tr>
+          <tr><td>午加餐</td><td>15:00-15:30</td><td>安素 1 杯/酸奶+点心</td><td>250-350 kcal</td></tr>
+          <tr><td>晚餐</td><td>17:30-18:30</td><td>荤 + 素 + 主食</td><td>500-700 kcal</td></tr>
+          <tr><td>晚加餐</td><td>20:00-20:30</td><td>安素 1 杯/牛奶+饼干</td><td>150-250 kcal</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>执行要点：</strong>每餐建议控制在半小时至一小时；饭后静坐 30 分钟，减少补偿冲动；严禁饭后立即运动；安素 1 杯（约 4-5 平勺，45-55g/勺，混 200-250ml 温水）≈ 250 kcal。</p>
+    </div>
+
+    <div class="card warm">
+      <h3>热量递增路径</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>阶段</th><th>每日总热量</th><th>安素/营养剂</th><th>固体食物</th></tr></thead>
+        <tbody>
+          <tr><td>极低体重</td><td>1200-1500 kcal</td><td>4-6 杯安素为主</td><td>少量流质</td></tr>
+          <tr><td>低体重恢复</td><td>1500-2000 kcal</td><td>2-4 杯安素</td><td>逐步引入固体</td></tr>
+          <tr><td>增重期</td><td>2000-2500 kcal</td><td>1-2 杯安素</td><td>固体为主</td></tr>
+          <tr><td>接近目标</td><td>2200-2800 kcal</td><td>逐步停用</td><td>全固体六餐</td></tr>
+          <tr><td>维持期</td><td>2000-2500 kcal</td><td>按需补充</td><td>正常饮食</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>重要提醒：</strong>安素每日上限为 8 杯（约 2000 kcal），每日总热量上限 3000 kcal，避免再喂养综合征风险。极低体重患者初期需在医疗监护下启动营养重建。</p>
+    </div>
+
+    <div class="card sage">
+      <h3>营养剂到正常饮食：六步递进法</h3>
+      <ol style="padding-left:22px;">
+        <li><strong>全液体营养：</strong>安素/能全力为主，6-8 杯/天（约 1500-2000 kcal）</li>
+        <li><strong>液体+流质：</strong>安素减至 5-6 杯/天，引入粥、酸奶、蒸蛋等流质</li>
+        <li><strong>液体+软食：</strong>安素减至 3-4 杯/天，引入软饭、烂面、蒸菜等软食</li>
+        <li><strong>安素仅加餐：</strong>安素减至 2 杯/天，三餐改为正常固体饮食</li>
+        <li><strong>安素仅晚间：</strong>安素减至 1 杯/天，其余五餐为固体饮食</li>
+        <li><strong>全固体饮食：</strong>停用安素，六餐均为固体食物，维持 2000-2500 kcal/天</li>
+      </ol>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">进阶信号：连续 2 周体重稳定增长 + 无腹胀/腹泻/恶心等耐受不良 + 心理上对增加食物种类无明显抗拒。</p>
+    </div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：食谱库 -->
+  <div class="sub-section" id="recipes">
+    <div class="sub-section-title"><span class="sub-icon">🍳</span>简易康复食谱库</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">营养均衡、做法简单，覆盖全天各餐次。热量为单份参考值。</p>
+
+    <h3 style="font-size:1rem; color:var(--sage-dark); margin:16px 0 10px;">早餐</h3>
+    <div class="recipe-grid">
+      <div class="recipe-card">
+        <div class="recipe-img breakfast">🥣</div>
+        <div class="recipe-body"><span class="meal-tag">早餐</span><h3>牛奶燕麦粥 + 白煮蛋</h3><p>燕麦片 40g + 牛奶 250ml 小火煮 5 分钟，打入 1 个鸡蛋搅匀。</p><div class="recipe-macros"><span class="m-kcal">~420 kcal</span><span class="m-protein">蛋白质 20g</span><span class="m-carb">碳水 48g</span><span class="m-fat">脂肪 16g</span></div></div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img breakfast">🥜</div>
+        <div class="recipe-body"><span class="meal-tag">早餐</span><h3>花生酱香蕉吐司</h3><p>全麦吐司 2 片烤脆，抹花生酱 15g，铺香蕉半根切片，配全脂牛奶 200ml。</p><div class="recipe-macros"><span class="m-kcal">~420 kcal</span><span class="m-protein">蛋白质 14g</span><span class="m-carb">碳水 50g</span><span class="m-fat">脂肪 18g</span></div></div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img breakfast">🥚</div>
+        <div class="recipe-body"><span class="meal-tag">早餐</span><h3>蒸蛋配小米粥</h3><p>鸡蛋 2 个打散加温水 150ml 蒸 8 分钟。小米 30g 熬粥，配少许肉松。</p><div class="recipe-macros"><span class="m-kcal">~380 kcal</span><span class="m-protein">蛋白质 18g</span><span class="m-carb">碳水 42g</span><span class="m-fat">脂肪 14g</span></div></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem; color:var(--sage-dark); margin:20px 0 10px;">午餐/晚餐</h3>
+    <div class="recipe-grid">
+      <div class="recipe-card">
+        <div class="recipe-img lunch">🍗</div>
+        <div class="recipe-body"><span class="meal-tag">午餐</span><h3>照烧鸡腿饭</h3><p>去骨鸡腿肉 150g 用酱油+蜂蜜+姜腌制 20 分钟少油煎熟。配米饭 180g、焯西兰花 100g。</p><div class="recipe-macros"><span class="m-kcal">~620 kcal</span><span class="m-protein">蛋白质 35g</span><span class="m-carb">碳水 68g</span><span class="m-fat">脂肪 18g</span></div></div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img lunch">🐟</div>
+        <div class="recipe-body"><span class="meal-tag">午餐</span><h3>清蒸鲈鱼套餐</h3><p>鲈鱼约 200g 加姜丝葱丝蒸 10 分钟，淋蒸鱼豉油+热油。配米饭 180g、炒青菜 150g。</p><div class="recipe-macros"><span class="m-kcal">~550 kcal</span><span class="m-protein">蛋白质 38g</span><span class="m-carb">碳水 60g</span><span class="m-fat">脂肪 12g</span></div></div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img lunch">🥩</div>
+        <div class="recipe-body"><span class="meal-tag">晚餐</span><h3>排骨玉米汤配饭</h3><p>排骨 150g 焯水 + 玉米段 + 胡萝卜块炖 40 分钟。配米饭 180g。</p><div class="recipe-macros"><span class="m-kcal">~640 kcal</span><span class="m-protein">蛋白质 30g</span><span class="m-carb">碳水 70g</span><span class="m-fat">脂肪 22g</span></div></div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img lunch">🥘</div>
+        <div class="recipe-body"><span class="meal-tag">晚餐</span><h3>麻婆豆腐饭</h3><p>嫩豆腐 200g 切块，猪肉末 80g 炒香加豆瓣酱 10g + 生抽，豆腐入锅烧 5 分钟勾薄芡。配米饭 180g。</p><div class="recipe-macros"><span class="m-kcal">~560 kcal</span><span class="m-protein">蛋白质 28g</span><span class="m-carb">碳水 62g</span><span class="m-fat">脂肪 18g</span></div></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem; color:var(--sage-dark); margin:20px 0 10px;">加餐</h3>
+    <div class="recipe-grid">
+      <div class="recipe-card">
+        <div class="recipe-img supp">🥤</div>
+        <div class="recipe-body"><span class="meal-tag">加餐</span><h3>安素营养奶</h3><p>安素粉 4-5 平勺（约 55g）加温水 200ml 搅拌至完全溶解。</p><div class="recipe-macros"><span class="m-kcal">~250 kcal</span><span class="m-protein">蛋白质 9g</span><span class="m-carb">碳水 34g</span><span class="m-fat">脂肪 9g</span></div></div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img snack">🥜</div>
+        <div class="recipe-body"><span class="meal-tag">加餐</span><h3>坚果酸奶杯</h3><p>全脂希腊酸奶 150g + 混合坚果 20g + 蜂蜜 5g，拌匀即可。</p><div class="recipe-macros"><span class="m-kcal">~280 kcal</span><span class="m-protein">蛋白质 11g</span><span class="m-carb">碳水 24g</span><span class="m-fat">脂肪 15g</span></div></div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img snack">🍌</div>
+        <div class="recipe-body"><span class="meal-tag">加餐</span><h3>香蕉牛奶糊</h3><p>香蕉 1 根 + 全脂牛奶 200ml 用料理机打成糊，可撒少许肉桂粉。</p><div class="recipe-macros"><span class="m-kcal">~240 kcal</span><span class="m-protein">蛋白质 8g</span><span class="m-carb">碳水 38g</span><span class="m-fat">脂肪 7g</span></div></div>
+      </div>
+    </div>
+    <div class="source-ref">来源：北医六院 & 上海精卫临床食谱 · <a href="#ref4">[4]</a></div>
+  </div>
+</div>
+</div>
+
+</div><!-- end page-C -->
+
+<!-- ===== PAGE D: 心理重建 ===== -->
+<div class="page-content" id="page-D">
+<div class="category-wrapper" id="category-psychology">
+<div class="container">
+  <div class="category-header">
+    <h2><span class="icon">🧠</span>心理重建</h2>
+    <p>从心理自洽到行为策略，从避坑指南到审美觉醒——康复不止于体重恢复。</p>
+  </div>
+
+  <!-- 子区：心理自洽 -->
+  <div class="sub-section" id="psychology">
+    <div class="sub-section-title"><span class="sub-icon">🧠</span>心理自洽：与身体和解</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">康复不只是把体重吃回来，心理上的重建可能更难，也更重要。学会与一个"更重的身体"和平相处，是康复中最艰难也最重要的一课。<sup><a href="#ref5">[5]</a></sup></p>
+
+    <div class="quote-block">
+      "你的身体不是一个需要被优化的项目，它是你体验这个世界的载体。"
+    </div>
+
+    <div class="card sage">
+      <h3>身体形象接纳的实操方法</h3>
+      <p>研究提出的"身体形象灵活性"（Body Image Flexibility）指出，康复的关键不是"喜欢自己的身体"，而是<strong>停止把身体当作需要被评判的对象</strong>。<sup><a href="#ref6">[6]</a></sup></p>
+      <ul>
+        <li><strong>从"审美对象"到"功能载体"：</strong>记录身体为你做了什么——腿带你走到想去的地方，手帮你完成想做的事，胃在努力消化你给它的营养。每天写下 3 件"身体今天帮了我"的事情。</li>
+        <li><strong>减少身体检查行为：</strong>停止捏手臂、摸锁骨、对镜审视。如果无法完全避免，给自己设限——比如每天最多照 2 次镜子，每次不超过 30 秒。</li>
+        <li><strong>用正念降低身体焦虑：</strong>当"我好胖"的念头出现时，深呼吸 5 次，告诉自己"这是一个进食障碍的念头，不是事实"。</li>
+        <li><strong>重新定义"健康"：</strong>健康不是某个具体的体重数字，而是能正常吃饭不恐慌、能和朋友聚餐、能来月经、不再怕冷、有精力做喜欢的事。</li>
+      </ul>
+    </div>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="strat-num">1</div>
+        <h4>停止称重</h4>
+        <p>把体重秤扔掉或交给家人保管。研究显示，减少称重频率是恢复身体信任的第一步。<sup><a href="#ref7">[7]</a></sup> 如果无法完全停止，从每天→每周→每月逐步延长间隔。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">2</div>
+        <h4>穿衣实验</h4>
+        <p>扔掉所有"瘦的时候穿"的衣服（或暂时封存），买一些现在合身的、让你感到舒适的衣服。穿着不合身的衣服每时每刻都在提醒你"我变了"——这不是你需要的。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">3</div>
+        <h4>功能记录法</h4>
+        <p>替代体重日志：记录身体功能的改善。比如"今天可以一口气上楼梯不头晕了""手不再冰凉""晚上能睡着了"。这些才是康复真正的里程碑。<sup><a href="#ref5">[5]</a></sup></p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">4</div>
+        <h4>治疗与支持</h4>
+        <p>CBT-E（针对进食障碍的认知行为治疗）和 DBT（辩证行为疗法）均被证明能有效改善身体形象障碍。如果条件允许，寻求专业心理治疗。<sup><a href="#ref8">[8]</a></sup></p>
+      </div>
+    </div>
+
+    <div class="source-ref">来源：<a id="ref5"></a>[5] Body Image Flexibility in ED Recovery, DOI:10.1016/j.bodyim.2020.04.001 · <a id="ref6"></a>[6] Eating Disorder Hope: Making Peace with Weight Gain · <a id="ref7"></a>[7] NEDA: Weight Restoration Guide · <a id="ref8"></a>[8] APA Practice Guideline for Eating Disorders</div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：行为改变策略 -->
+  <div class="sub-section" id="behaviors">
+    <div class="sub-section-title"><span class="sub-icon">🪴</span>康复期行为改变小策略</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">以下是被康复者和临床实践验证的、可以在日常生活中实施的行为改变策略。每一条都挺小的，但攒起来会慢慢改变你和食物、和身体的关系。<sup><a href="#ref9">[9]</a></sup></p>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="strat-num">1</div>
+        <h4>减少家中的镜子</h4>
+        <p>用布盖住全身镜，只保留必要的洗漱镜。体像障碍患者每多照一次镜子，就多一次"检查"和"评判"自己的机会。减少镜子 = 减少触发。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">2</div>
+        <h4>删除焦虑源社交媒体</h4>
+        <p>删除小红书、抖音、微博等平台上所有推送身材管理、减肥、健身、穿搭显瘦等内容。如果做不到完全删除 App，创建一个新账号，只关注康复、美食、宠物、手工等不触发焦虑的内容——算法 3 天就会重置。<sup><a href="#ref10">[10]</a></sup></p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">3</div>
+        <h4>删除卡路里追踪 App</h4>
+        <p>卸载 MyFitnessPal、薄荷健康、Keep 等一切记录热量摄入/消耗的应用。康复的目标不是"精准控制"，而是"重建直觉进食能力"。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">4</div>
+        <h4>吃新的、"不清楚热量"的食物</h4>
+        <p>每周尝试一种你从未吃过、也不清楚其热量的食物。这能帮助大脑学习"食物不是数字"。可以是没吃过的水果、没尝过的菜系、朋友推荐的甜点。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">5</div>
+        <h4>找一个不耗体力的爱好</h4>
+        <p>电子游戏（消消乐、模拟经营类、Switch 轻松向游戏）、拼图、绘画、钩针、乐高、拼贴、看书——用不消耗体力的活动替代"忍不住想运动"的冲动。研究显示，进食焦虑发作时玩 10 分钟轻度电子游戏可大幅降低冲动行为概率。<sup><a href="#ref11">[11]</a></sup></p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">6</div>
+        <h4>饭后静坐仪式</h4>
+        <p>用餐后不要立刻站起来——坐 30 分钟，看一集喜欢的剧、听一段播客、或者只是发呆。这能打破"吃完必须动/必须补偿"的条件反射。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">7</div>
+        <h4>把运动替换为"温和活动"</h4>
+        <p>如果忍不住想运动，用散步 10 分钟替换高强度运动。散步不消耗大量热量，但能缓解焦虑。不戴运动手环，不计算步数。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">8</div>
+        <h4>和信任的人一起吃饭</h4>
+        <p>找一位你信任的家人或朋友，每周至少 2-3 次一起用餐。有人在旁边时，补偿行为的冲动更容易被抑制。不需要对方"监督"你——只需要陪伴。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">9</div>
+        <h4>穿着舒适的衣服</h4>
+        <p>扔掉紧身裤、丢掉那些"等我瘦下来再穿"的衣服。穿让你身体感到舒适的衣服——宽大的卫衣、柔软的棉质裤子。身体已经承受了足够多，不要再让衣服成为额外的负担。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strat-num">10</div>
+        <h4>重写"安全食物"清单</h4>
+        <p>渐进式地扩大你的食物舒适区。先吃你允许自己吃的食物，然后每周增加一种"不那么安全"的食物。不必一步到位——每次一小步。</p>
+      </div>
+    </div>
+
+    <div class="source-ref">来源：<a id="ref9"></a>[9] NEDA: 10 Small Steps to Support Eating Disorder Recovery · <a id="ref10"></a>[10] 小红书康复者社区经验 · <a id="ref11"></a>[11] Distraction Techniques for Reducing ED Cognitions, DOI:10.1016/j.brat.2019.103478</div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：康复踩坑指南 -->
+  <div class="sub-section" id="pitfalls">
+    <div class="sub-section-title"><span class="sub-icon">⚠️</span>康复期间容易踩的坑</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">说这些不是想让你更焦虑，只是想帮你认出它们、绕开它们。很多人都在这些坑里反复过——掉进去不可怕，关键是能爬出来。<sup><a href="#ref12">[12]</a></sup></p>
+
+    <div class="card rose">
+      <h3>1. 假康复（Pseudo-Recovery）</h3>
+      <p>假康复是进食障碍最狡猾的陷阱之一——表面看起来在恢复，实际上疾病只是在换了一副面具继续运作。<sup><a href="#ref12">[12]</a></sup></p>
+      <p><strong>典型表现：</strong></p>
+      <ul>
+        <li>体重恢复到"刚好脱离危险"的水平就停止增重，刻意维持低 BMI</li>
+        <li>表面上吃三餐，实际上仍然严格计算和控制热量</li>
+        <li>用无糖饮料替代正常饮水，"因为无糖更健康"</li>
+        <li>吃完饭立刻刷牙、嚼口香糖，把"口腔清洁"当作补偿仪式</li>
+        <li>用"健康饮食"（clean eating）的名义继续限制食物种类——这实际上是 orthorexia（健康食品痴迷症）</li>
+      </ul>
+    </div>
+
+    <div class="card warm">
+      <h3>2. 代偿行为伪装</h3>
+      <ul>
+        <li><strong>咀嚼后吐出（Chewing & Spitting）：</strong>这仍然是一种代偿行为，会延缓康复进程，需要主动告知治疗师。<sup><a href="#ref13">[13]</a></sup></li>
+        <li><strong>过度运动伪装：</strong>"我只是喜欢散步"（但每天走 2 万步）、"做家务不算运动吧"（但停不下来）、"站着消耗的热量也不多"（但一天站 12 小时）。如果运动是出于焦虑而非愉悦，它就是代偿。</li>
+        <li><strong>液体替代固体：</strong>大量喝水和无糖饮料来填充胃部以替代进食。</li>
+        <li><strong>催吐的变体：</strong>使用泻药、利尿剂、灌肠、甚至某些"减肥茶"。</li>
+      </ul>
+    </div>
+
+    <div class="card lavender">
+      <h3>3. 心理陷阱</h3>
+      <ul>
+        <li><strong>"我不够病"综合征：</strong>觉得自己没有"病得足够严重"所以不配治疗/不配休息/不配吃够。这是一个经典的自我否定循环——进食障碍本身就会让你觉得自己"不够"。<strong>没有"病得不够"这种事，任何程度的不适都值得被认真对待。</strong></li>
+        <li><strong>完美主义康复：</strong>"我这次一定要完美康复，一次都不能犯错。"——这种心态本身就是进食障碍的表现。康复是螺旋上升的，退步是正常的。</li>
+        <li><strong>All-in 冒险：</strong>在没有医疗监护的情况下突然放开所有食物限制，可能带来再喂养综合征风险和极端心理反弹。建议在专业指导下进行"定时定量"的渐进式恢复。</li>
+        <li><strong>社交媒体比较：</strong>"别人的康复比我快""别人已经能正常吃饭了"。每个人的路径不同，不要用别人的时间线来惩罚自己。</li>
+      </ul>
+    </div>
+
+    <div class="source-ref">来源：<a id="ref12"></a>[12] NEDA: Signs of Pseudo-Recovery · <a id="ref13"></a>[13] Compensatory Behaviors in ED Recovery, DOI:10.1080/10640266.2020.1854188</div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：自我检查清单 -->
+  <div class="sub-section" id="checklist">
+    <div class="sub-section-title"><span class="sub-icon">✅</span>自我检查清单</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">以下问题帮你诚实审视自己的康复状态。不用对任何人交代，自己心里清楚就行。<sup><a href="#ref14">[14]</a></sup></p>
+
+    <div class="card sage">
+      <h3>第一部分：你吃得够吗？</h3>
+      <ul class="checklist" onclick="this.querySelector('li') && event.target.closest('li')?.classList.toggle('checked')">
+        <li>你是否每天吃至少三餐（外加 2-3 次加餐）？</li>
+        <li>你在餐后是否不再需要"弥补"（催吐、过度运动、限制下一餐）？</li>
+        <li>你是否能够吃以前"禁止"的食物而不感到极度焦虑？</li>
+        <li>你的体重是否在持续稳定地恢复到健康范围？</li>
+        <li>你是否不再严格计算每一口食物的热量？</li>
+        <li>你是否能够在外出就餐时选择自己想吃的而不是"最安全"的？</li>
+      </ul>
+    </div>
+
+    <div class="card warm">
+      <h3>第二部分：你是否在假康复？</h3>
+      <ul class="checklist" onclick="this.querySelector('li') && event.target.closest('li')?.classList.toggle('checked')">
+        <li class="warn">你是否刻意把体重维持"刚好达标"的水平，不敢再增重？<br><small style="color:var(--text-muted)">如果答案是"是"——你可能在用最低体重标准作为继续限制的借口。</small></li>
+        <li class="warn">你是否仍然每天称重，并为数字波动感到焦虑？</li>
+        <li class="warn">你是否用"健康饮食"的名义在限制食物种类（不吃碳水、不吃油脂、不吃加工食品）？</li>
+        <li class="warn">你是否在饭后仍然需要某种"仪式"来缓解焦虑（刷牙、嚼口香糖、站立、走步）？</li>
+        <li class="warn">你是否拒绝吃别人为你准备的食物，因为"不知道里面放了多少油"？</li>
+        <li class="warn">你是否仍然用无糖、低脂、零卡的食品替代正常食品？</li>
+      </ul>
+    </div>
+
+    <div class="card lavender">
+      <h3>第三部分：你和食物的关系在变好吗？</h3>
+      <ul class="checklist" onclick="this.querySelector('li') && event.target.closest('li')?.classList.toggle('checked')">
+        <li>你是否能感受到饥饿，并在饿的时候允许自己吃？</li>
+        <li>你是否能感受到饱足，并能够在饱的时候停下来（而不是吃到撑）？</li>
+        <li>你是否不再把食物分为"好的"和"坏的"两类？</li>
+        <li>你是否能享受一顿饭的味道，而不只是在计算营养数据？</li>
+        <li>你是否不再因为吃了一顿"不健康"的饭而感到内疚一整天？</li>
+        <li>你是否能接受"有时候人就是会吃撑"而不因此惩罚自己？</li>
+      </ul>
+    </div>
+
+    <div class="card rose">
+      <h3>第四部分：你是否陷入了行为怪圈？</h3>
+      <ul class="checklist" onclick="this.querySelector('li') && event.target.closest('li')?.classList.toggle('checked')">
+        <li class="warn">你是否仍在偷偷进行代偿行为（催吐、泻药、咀嚼后吐出、过度运动）？</li>
+        <li class="warn">你是否在独处时比在别人面前吃得更少（或更多）？</li>
+        <li class="warn">你是否对别人吃的食物量和种类异常关注？</li>
+        <li class="warn">你是否经常浏览"减肥"、"塑形"、"健身"类内容？</li>
+        <li class="warn">你的月经是否还没有恢复？（女性患者）</li>
+        <li class="warn">你是否仍然回避社交饮食场景（聚餐、家庭饭局、约会）？</li>
+      </ul>
+    </div>
+
+    <p style="font-size:0.85rem; color: var(--text-muted); margin-top: 16px; text-align: center;">
+      <em>点击每个条目可以标记完成状态。如果标记了多个🟡警告项，建议你和治疗师或信任的人聊一聊。康复没有终点线，它就是一段得一直走下去的路。</em>
+    </p>
+
+    <div class="source-ref">来源：<a id="ref14"></a>[14] Eating Disorder Hope: Recovery Self-Checklist · 上海精卫康复期自我监测表</div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：审美观批判 -->
+  <div class="sub-section" id="aesthetics">
+    <div class="sub-section-title"><span class="sub-icon">🔥</span>重塑审美观：你不只是你的身体</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">你的进食障碍不是个人的"意志力缺陷"，而是社会文化压迫在你身体上的内化。理解这一点，是康复的深层功课。</p>
+
+    <div class="quote-block">
+      "女性对自己身体的不满并不是自恋或虚荣——它是一种合理的社会化反应，生活在一种系统地贬低女性身体的文化中。"<br>
+      <span class="attribution">—— Susan Bordo, <em>Unbearable Weight</em> <sup><a href="#ref15">[15]</a></sup></span>
+    </div>
+
+    <div class="card rose">
+      <h3>父权制与"瘦"的规训</h3>
+      <p>Naomi Wolf 在《美貌的神话》（The Beauty Myth, 1990）中提出：社会对女性"瘦"的要求本质上是父权制对女性身体的规训。<sup><a href="#ref16">[16]</a></sup> 当女性在公共领域获得越来越多的权利和地位时，一种"美貌的神话"作为反作用力出现了——它告诉女性：不管你多成功，你的身体永远不够好。瘦不再只是审美偏好，而是社会控制的工具。</p>
+      <p>一个女性可以拥有博士学位、管理一个团队、出版著作——但如果她不符合社会对"女性身体"的期待，她就仍然会被评价为"不够自律""没有管理好自己"。这种评判的逻辑是：<strong>女性的价值首先在于她的身体，其次才是她的头脑。</strong></p>
+    </div>
+
+    <div class="card lavender">
+      <h3>资本主义与身体异化</h3>
+      <p>Susan Bordo 在《Unbearable Weight》中指出：资本主义将身体异化为"可优化的商品"。广告业通过制造身材焦虑来刺激消费——先让你讨厌自己的身体，再卖给你"解决方案"（减肥产品、健身卡、医美项目、代餐奶昔）。<sup><a href="#ref15">[15]</a></sup></p>
+      <p>想一想：</p>
+      <ul>
+        <li>减肥产业一年在全球能赚几千亿美元。你的焦虑是别人的利润。</li>
+        <li>"A4 腰""锁骨放硬币""反手摸肚脐"——这些在中国社交媒体上流行的畸形审美挑战，背后是谁在获益？</li>
+        <li>当你因为"身材焦虑"而购买减肥茶、代餐、私教课、瘦身仪器时，你正在为别人的商业模式买单——付出的是你的健康、时间和尊严。</li>
+      </ul>
+    </div>
+
+    <div class="card sage">
+      <h3>男性凝视与自我物化</h3>
+      <p>"男性凝视"（Male Gaze）这个概念来自电影理论，但它同样适用于身体政治：女性被训练成从外部视角来审视自己的身体——"别人会怎么看我？"这种自我物化是进食障碍的核心机制之一。你站在镜子前的时候，不是在"看"自己——是在用想象中的、别人的眼光审自己。<sup><a href="#ref15">[15]</a></sup></p>
+      <p><strong>解构练习：</strong>下次当"我好胖"的念头出现时，问自己——这是谁的声音？是你自己的，还是你从小到大被灌输的？是妈妈的？广告的？前男友的？社交媒体上的陌生人的？</p>
+    </div>
+
+    <div class="card warm">
+      <h3>现代广告业对女性的剥削</h3>
+      <p>广告业的底层逻辑是"制造焦虑 → 卖解决方案"。女性的身体焦虑是广告业最稳定、最持久的利润来源之一。<sup><a href="#ref16">[16]</a></sup></p>
+      <ul>
+        <li>化妆品广告告诉你皮肤不够白、不够光滑</li>
+        <li>服装广告告诉你身体不够纤细、不够"高级"</li>
+        <li>食品广告同时推广高热量零食和"零卡"替代品——让你在消费和焦虑之间循环</li>
+        <li>社交媒体算法把你困在"减肥→暴食→后悔→再减肥"的内容气泡里</li>
+      </ul>
+      <p><strong>你要对抗的不是某个"审美标准"，而是一台精心设计的、价值几千亿美元的产业机器。你觉得自己"不够好"——不是你出了问题，是这台机器需要你永远有这种感觉。</strong></p>
+    </div>
+
+    <div class="alert alert-compassion">
+      <strong>康复还有一层意义：</strong>每次你允许自己吃够、拒绝称重、穿着舒服的衣服走在街上——你不光在帮自己，你也在拒绝一个把女性身体当商品的系统。这也算一种小小的反抗吧。
+    </div>
+
+    <div class="source-ref">来源：<a id="ref15"></a>[15] Susan Bordo, <em>Unbearable Weight: Feminism, Western Culture, and the Body</em>, University of Minnesota Press · <a id="ref16"></a>[16] Naomi Wolf, <em>The Beauty Myth</em> · Feminist Perspectives on EDs, DOI:10.1080/21550907.2021.1954254</div>
+  </div>
+</div>
+</div>
+
+</div><!-- end page-D -->
+
+<!-- ===== PAGE E: 支持网络 ===== -->
+<div class="page-content" id="page-E">
+<div class="category-wrapper" id="category-support">
+<div class="container">
+  <div class="category-header">
+    <h2><span class="icon">🤝</span>支持网络</h2>
+    <p>给家人朋友的沟通指南、康复社区资源、专业书籍与播客推荐。</p>
+  </div>
+
+  <!-- 子区：给家人朋友 -->
+  <div class="sub-section" id="family">
+    <div class="sub-section-title"><span class="sub-icon">🤝</span>给家人和朋友</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">作为进食障碍患者的家人或朋友，你可能是康复中最重要的支持力量——但也可能是无意中最大压力的来源。以下指南帮助你更好地支持你所爱的人。<sup><a href="#ref17">[17]</a></sup></p>
+
+    <div class="card sage">
+      <h3>应该说和不该说的话</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>不要说 ❌</th><th>为什么</th><th>可以说 ✅</th></tr></thead>
+        <tbody>
+          <tr><td>"你就多吃一点嘛，又不会胖"</td><td>这忽视了患者的恐惧是真实的、强烈的</td><td>"我知道这顿饭对你来说很难，我在这里陪着你"</td></tr>
+          <tr><td>"你看你都瘦成什么样了"</td><td>对身体外形的评论（即使是"好意"的）都会触发焦虑</td><td>"我注意到你最近看起来很疲惫，我有点担心你的健康"</td></tr>
+          <tr><td>"你到底为什么不吃？"</td><td>患者自己其实也说不清楚——你越指责，ta越有羞耻感</td><td>"不需要解释，我只是想告诉你，我在。"</td></tr>
+          <tr><td>"你怎么又……"（又吐了/又暴食了/又没吃）</td><td>"又"字传达的是失望和指责</td><td>"今天发生的事情不会抹杀你之前的所有努力"</td></tr>
+          <tr><td>"你看谁谁谁，人家怎么就没事"</td><td>比较是所有心理疾病患者最不需要听到的</td><td>不要比较。每个人的经历都是独一无二的。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card lavender">
+      <h3>家属避坑指南</h3>
+      <ul>
+        <li><strong>不要当"食物警察"：</strong>监督和监督是不一样的。陪伴患者吃饭，但不要死死盯着ta的碗。你的焦虑会传染。</li>
+        <li><strong>不要评论身材和体重：</strong>即使是"你气色好多了"可能被患者解读为"你看起来胖了"。用"你今天精神不错"来替代。</li>
+        <li><strong>不要把康复变成你一个人的战斗：</strong>FBT（家庭治疗）强调"家长不是病因，而是治愈的关键力量"——但这也意味着你需要照顾好自己的心理健康。寻求家属支持资源。<sup><a href="#ref18">[18]</a></sup></li>
+        <li><strong>允许反复：</strong>康复是螺旋上升的。今天退步不代表之前都白费了。</li>
+        <li><strong>多带患者做一些和食物、体重完全无关的活动：</strong>散步（不是为运动）、看电影、拼图、逛街（不买衣服）、撸猫撸狗。</li>
+      </ul>
+    </div>
+
+    <div class="card rose">
+      <h3>北医六院家属陪护要点<sup><a href="#ref17">[17]</a></sup></h3>
+      <ul>
+        <li>角色定位：你是<strong>支持者</strong>，不是监督者</li>
+        <li>用餐时：坐在患者旁边，正常吃自己的饭，不要全程盯着患者</li>
+        <li>饭后：陪伴患者静坐 30 分钟，一起看一集剧或聊聊天</li>
+        <li>情绪波动时：不追问"你怎么了"，只说"我在这里"</li>
+        <li>定期与医疗团队沟通，不要擅自调整饮食方案</li>
+      </ul>
+    </div>
+
+    <div class="source-ref">来源：<a id="ref17"></a>[17] NEDA: How to Support a Loved One · 北医六院家属陪护手册 · <a id="ref18"></a>[18] Lock & Le Grange, FBT指南</div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：康复社区 -->
+  <div class="sub-section" id="community">
+    <div class="sub-section-title"><span class="sub-icon">🌐</span>社交媒体康复社区</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">你并不孤单。以下平台有许多康复者正在分享自己的经历。注意筛选内容，避开可能触发焦虑的账号。</p>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <h4>📕 小红书</h4>
+        <p>搜索关键词："进食障碍康复""ED康复""厌食症康复"。关注认证康复博主和互助小组。建议创建新账号，只关注康复、美食、宠物类内容来重置算法。</p>
+        <p style="font-size:0.82rem;color:var(--text-muted);">类型：社交媒体</p>
+      </div>
+      <div class="strategy-card">
+        <h4>🌍 Reddit r/EatingDisorders</h4>
+        <p>全球最大的进食障碍互助社区。社区规则严格禁止宣传节食、体重焦虑内容。提供康复经验、问题求助、资源推荐。<sup><a href="#ref19">[19]</a></sup></p>
+        <p style="font-size:0.82rem;color:var(--text-muted);">类型：社交媒体 · r/EatingDisorders</p>
+      </div>
+      <div class="strategy-card">
+        <h4>🐦 Twitter/X #EDRecovery</h4>
+        <p>关注海外康复者使用 #EDRecovery #EatingDisorderRecovery 标签分享的日常。可以关注 NEDA 等公益组织账号获取最新资源。</p>
+        <p style="font-size:0.82rem;color:var(--text-muted);">类型：社交媒体</p>
+      </div>
+      <div class="strategy-card">
+        <h4>🎵 TikTok @neda @eatingdisorderhope</h4>
+        <p>短视频形式的康复科普和日常分享。包含心理调整技巧、就医指南、康复日常 vlog。</p>
+        <p style="font-size:0.82rem;color:var(--text-muted);">类型：社交媒体</p>
+      </div>
+    </div>
+
+    <div class="alert alert-warning">
+      <strong>注意：</strong>社交媒体可以是有力的支持工具，也可能是强大的焦虑来源。如果你发现浏览某些内容后感觉更糟，立即停止并屏蔽这些内容。你的心理健康比算法推荐更重要。
+    </div>
+
+    <div class="source-ref">来源：<a id="ref19"></a>[19] Reddit Eating Disorders Community · NEDA Social Resources · 小红书ED康复社区</div>
+  </div>
+
+  <hr class="sub-section-divider">
+
+  <!-- 子区：资源推荐 -->
+  <div class="sub-section" id="resources">
+    <div class="sub-section-title"><span class="sub-icon">📚</span>书籍、纪录片与播客推荐</div>
+    <p style="font-size:0.93rem;color:var(--text-soft);margin-bottom:16px;">以下资源由专业机构和康复社区推荐，覆盖营养、心理、社会文化等多个维度。</p>
+
+    <div class="card sage">
+      <h3>📖 中文书籍</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>书名</th><th>作者</th><th>适合谁</th><th>类型</th></tr></thead>
+        <tbody>
+          <tr><td>《进食障碍康复全书》</td><td>陈珏（上海精卫）</td><td>患者和家属</td><td>临床指南</td></tr>
+          <tr><td>《进食障碍的认知行为治疗》</td><td>Christopher G. Fairburn</td><td>患者和从业者</td><td>治疗方法</td></tr>
+          <tr><td>《帮助你的孩子克服进食障碍》</td><td>James Lock & Daniel Le Grange</td><td>青少年患者家属</td><td>FBT指南</td></tr>
+          <tr><td>《美貌的神话》（The Beauty Myth）</td><td>Naomi Wolf</td><td>任何想理解"瘦文化"的人</td><td>社会批判</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card lavender">
+      <h3>📖 英文书籍</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>书名</th><th>作者</th><th>类型</th></tr></thead>
+        <tbody>
+          <tr><td><em>Sick Enough</em></td><td>Jennifer L. Gaudiani</td><td>进食障碍医学并发症指南</td></tr>
+          <tr><td><em>Unbearable Weight</em></td><td>Susan Bordo</td><td>女性主义身体政治学</td></tr>
+          <tr><td><em>8 Keys to Recovery from an Eating Disorder</em></td><td>Carolyn Costin</td><td>康复实操指南</td></tr>
+          <tr><td><em>Life Without Ed</em></td><td>Jenni Schaefer</td><td>康复者自述</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card warm">
+      <h3>🎬 纪录片与视频</h3>
+      <ul>
+        <li><strong>《爱、死亡与进食障碍》（Love, Death & Eating Disorders）</strong>—— BBC 出品，记录不同国家进食障碍患者的康复历程</li>
+        <li><strong>《瘦身男女》（THIN）</strong>—— HBO 纪录片，深入美国 Renfrew Center 进食障碍治疗中心</li>
+        <li><strong>B站搜索"进食障碍康复"</strong>—— 国内康复者的 vlog 和经验分享</li>
+      </ul>
+    </div>
+
+    <div class="card sky">
+      <h3>🎙️ 播客</h3>
+      <ul>
+        <li><strong>《进食障碍康复之路》</strong>—— 国内公益组织制作，邀请康复者、医生、心理咨询师分享本土化经验（小宇宙可收听）</li>
+        <li><strong>Eating Disorder Recovery Podcast</strong>—— 美国进食障碍治疗师主持，覆盖营养、心理、家庭支持等主题（Spotify 可收听）</li>
+        <li><strong>Food Psych Podcast</strong>—— 由注册营养师 Christy Harrison 主持，讨论直觉进食和饮食文化批判</li>
+      </ul>
+    </div>
+
+    <div class="card rose">
+      <h3>🏥 中国专业资源</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>机构</th><th>科室</th><th>所在地</th></tr></thead>
+        <tbody>
+          <tr><td>北京大学第六医院</td><td>综合三科（心身医学科）</td><td>北京 · 海淀区花园北路 51 号</td></tr>
+          <tr><td>上海市精神卫生中心</td><td>四病区（进食障碍病房）</td><td>上海 · 徐汇区宛平南路 600 号</td></tr>
+          <tr><td>北京协和医院</td><td>临床营养科</td><td>北京</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card" style="border-left: 3px solid var(--sage);">
+      <h3>🔗 康复资源网站</h3>
+      <p style="font-size:0.89rem;color:var(--text-soft);margin-bottom:14px;">以下链接覆盖中英文资源，既有面向患者本人的互助社区，也有面向亲属朋友的陪护指南。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>网站名称</th><th>面向谁</th><th>语言</th><th>简介</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.nationaleatingdisorders.org/" target="_blank" rel="noopener">NEDA（美国全国进食障碍协会）</a></td><td>患者 + 家属</td><td>英文</td><td>全球最大的进食障碍公益组织，提供筛查工具、治疗导航、互助热线</td></tr>
+          <tr><td><a href="https://www.beateatingdisorders.org.uk/" target="_blank" rel="noopener">Beat Eating Disorders（英国）</a></td><td>患者 + 家属</td><td>英文</td><td>英国领先的进食障碍慈善机构，提供一对一在线支持、家属陪护指南</td></tr>
+          <tr><td><a href="https://anad.org/" target="_blank" rel="noopener">ANAD（美国厌食症及相关障碍协会）</a></td><td>患者</td><td>英文</td><td>提供免费同伴互助小组、康复导师匹配、Helpline</td></tr>
+          <tr><td><a href="https://www.feast-ed.org/" target="_blank" rel="noopener">F.E.A.S.T.（家属赋能与支持治疗）</a></td><td>家属/朋友</td><td>英文</td><td>全球进食障碍家属互助网络，30 天家属导航课程、家庭治疗资源库</td></tr>
+          <tr><td><a href="https://www.smhc.org.cn/" target="_blank" rel="noopener">上海市精神卫生中心</a></td><td>患者 + 家属</td><td>中文</td><td>国内最大进食障碍专科病房所在地，提供预约挂号与就诊指南</td></tr>
+          <tr><td><a href="https://www.pkuh6.cn/" target="_blank" rel="noopener">北京大学第六医院</a></td><td>患者 + 家属</td><td>中文</td><td>心身医学科/综合三科，国内进食障碍诊疗中心之一</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3>📞 紧急求助热线</h3>
+      <ul>
+        <li><strong>全国心理援助热线：</strong>400-161-9995</li>
+        <li><strong>北京心理危机研究与干预中心：</strong>010-82951332</li>
+        <li><strong>上海心理援助热线：</strong>021-12320-5</li>
+        <li><strong>生命热线（24小时）：</strong>400-821-1215</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- end page-E -->
+
+<footer class="site-footer">
+  <p><strong>走出进食障碍 · 综合康复资源站</strong></p>
+  <p style="margin-top:6px;">数据来源：同行评审学术论文 · 专业机构临床指南 · 康复者社区经验 · 女性主义学术著作</p>
+  <p style="margin-top:6px;">整理日期：2026年7月6日</p>
+  
+  <div class="author-bio">
+    <strong>关于作者</strong>
+    这是Cedar 当当在暑假一时兴起做的这个小网站。我不是医学生也不是心理学专业，算是病友。十四五岁时因为厌食休学，反复折腾了五年，失去了和家人朋友在一起的时间、兴趣爱好、学业、还有宝贵的 teens... 到成年终于开智了才意识到不能再这样下去了，但是失去的东西永远都找不回来了。在网上看到越来越多和我以前一样陷在泥潭里的女孩，特别特别心疼，于是 vibecode 出了这个东西，也算是一种逃避暑课数学作业的方式吧。
+    联系方式: <a href="mailto:xiao222y@mtholyoke.edu">xiao222y@mtholyoke.edu</a>
+    祝你健康、快乐。
+  </div>
+
+  <div class="disclaimer">
+    <strong>⚠️ 免责声明：</strong>
+    本网站提供的信息仅供教育和参考目的，不构成医疗建议。进食障碍是严重的精神心理疾病，所有治疗方案、药物和饮食调整均需在医生、营养师、心理治疗师的指导下进行。如出现前述危险信号，请立即就医。本网站部分引用来源为学术论文和机构指南，部分引用来源为康复者社区经验分享——后者不代表专业医疗建议。请谨慎参考，并结合自身情况和专业意见做出判断。
+  </div>
+</footer>
+
+<script>
+// ===== 筛选问题单选交互 =====
+document.querySelectorAll('.filter-q').forEach(q => {
+  q.querySelectorAll('.filter-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      q.querySelectorAll('.filter-option').forEach(o => o.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+  });
+});
+
+// ===== Page system =====
+const pageMap = {
+  'what_is_ed': 'page-B',
+  'nutrition_plan': 'page-C',
+  'psych_support': 'page-D',
+  'family_support': 'page-E',
+  'all': 'page-B'
+};
+
+const pageLabels = {
+  'page-B': '认识ED',
+  'page-C': '营养康复',
+  'page-D': '心理重建',
+  'page-E': '支持网络'
+};
+
+let currentPage = null;
+
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add('active');
+    currentPage = pageId;
+  }
+  // Update navbar state
+  const navbar = document.querySelector('.navbar');
+  navbar.classList.remove('page-a');
+  // Highlight nav link
+  document.querySelectorAll('.navbar nav a:not(.re-filter-btn)').forEach(a => a.classList.remove('active'));
+  const navLink = document.querySelector(`.navbar nav a[data-page="${pageId}"]`);
+  if (navLink) navLink.classList.add('active');
+}
+
+function goToPageA() {
+  // Hide all content pages
+  document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+  currentPage = null;
+  // Navbar to page-a mode
+  const navbar = document.querySelector('.navbar');
+  navbar.classList.add('page-a');
+  // Clear nav highlights
+  document.querySelectorAll('.navbar nav a').forEach(a => a.classList.remove('active'));
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Reset filter selections (keep "全部都想看" selected)
+  document.querySelectorAll('.filter-option').forEach(o => o.classList.remove('selected'));
+  const defaultOpt = document.querySelector('.filter-option[data-value="all"]');
+  if (defaultOpt) defaultOpt.classList.add('selected');
+}
+
+// ===== 筛选跳转逻辑 =====
+function applyFilter() {
+  const need = document.querySelector('.filter-q[data-q="need"] .filter-option.selected');
+  const needVal = need ? need.dataset.value : 'all';
+  const targetPage = pageMap[needVal] || 'page-B';
+  showPage(targetPage);
+
+  // Scroll to content area
+  setTimeout(() => {
+    const target = document.getElementById(targetPage);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 100);
+}
+
+// ===== 初始化：页面A模式，设置data-page属性 =====
+(function init() {
+  const navbar = document.querySelector('.navbar');
+  navbar.classList.add('page-a');
+  // Set default filter selection
+  const defaultOpt = document.querySelector('.filter-option[data-value="all"]');
+  if (defaultOpt) defaultOpt.classList.add('selected');
+  // Set data-page attributes ON NAV LINKS BEFORE binding click handlers
+  const pages = ['page-B', 'page-C', 'page-D', 'page-E'];
+  document.querySelectorAll('.navbar nav a:not(.re-filter-btn)').forEach((a, i) => {
+    if (i < pages.length) {
+      a.setAttribute('data-page', pages[i]);
+      a.removeAttribute('data-target');
+    }
+  });
+})();
+
+// ===== 导航栏点击切换页面 =====
+document.querySelectorAll('.navbar nav a[data-page]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const pageId = this.getAttribute('data-page');
+    showPage(pageId);
+    document.querySelector('.navbar nav').classList.remove('open');
+    setTimeout(() => {
+      const target = document.getElementById(pageId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  });
+});
+
+// ===== Scroll highlight for nav (only when on content page) =====
+window.addEventListener('scroll', () => {
+  if (!currentPage) return;
+  const navLinks = document.querySelectorAll('.navbar nav a[data-page]');
+  let current = '';
+  document.querySelectorAll('.page-content.active').forEach(page => {
+    const rect = page.getBoundingClientRect();
+    if (rect.top <= 200) current = page.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('data-page') === current) a.classList.add('active');
+  });
+});
+
+// ===== BMI计算器 =====
+function calculateBMI() {
+  const h = parseFloat(document.getElementById('height').value);
+  const w = parseFloat(document.getElementById('weight').value);
+  const a = parseInt(document.getElementById('age').value);
+  const g = document.getElementById('gender').value;
+  const act = parseFloat(document.getElementById('activity').value);
+  if (!h || !w || !a) { alert('请填写身高、体重和年龄'); return; }
+  if (h < 100 || h > 250 || w < 20 || w > 300 || a < 10 || a > 100) { alert('数值超出合理范围'); return; }
+
+  const hm = h / 100;
+  const bmi = w / (hm * hm);
+
+  const bmr = g === 'female' ? 10 * w + 6.25 * h - 5 * a - 161 : 10 * w + 6.25 * h - 5 * a + 5;
+  const maint = Math.round(bmr * act);
+
+  let scl, scl2;
+  if (bmi < 10) { scl = 600; scl2 = 900; }
+  else if (bmi < 12) { scl = 800; scl2 = 1000; }
+  else if (bmi < 13) { scl = 1000; scl2 = 1300; }
+  else if (bmi < 14) { scl = 1100; scl2 = 1400; }
+  else if (bmi < 16) { scl = 1200; scl2 = 1500; }
+  else { scl = 1400; scl2 = 1800; }
+
+  const cupsLow = Math.max(1, Math.round(scl / 250));
+  const cupsHigh = Math.max(1, Math.round(scl2 / 250));
+
+  const tw = 18.5 * hm * hm;
+  const wtg = tw - w;
+  const wl = wtg > 0 ? Math.ceil(wtg / 1.0) : 0;
+  const wh = wtg > 0 ? Math.ceil(wtg / 0.5) : 0;
+  const gcl = maint + 500;
+  const gcl2 = maint + 1000;
+
+  let bc = '', cardCls = '';
+  if (bmi < 12) { bc = '极低体重（危重）'; cardCls = 'danger'; }
+  else if (bmi < 13) { bc = '极低体重（严重营养不良）'; cardCls = 'danger'; }
+  else if (bmi < 15) { bc = '极低体重'; cardCls = 'danger'; }
+  else if (bmi < 16) { bc = '重度低体重'; cardCls = 'warn'; }
+  else if (bmi < 17) { bc = '中度低体重'; cardCls = 'warn'; }
+  else if (bmi < 18.5) { bc = '轻度低体重'; cardCls = 'warn'; }
+  else if (bmi < 24) { bc = '正常体重'; cardCls = ''; }
+  else if (bmi < 28) { bc = '超重'; cardCls = 'warn'; }
+  else { bc = '肥胖'; cardCls = 'danger'; }
+
+  const mp = Math.max(8, Math.min(40, bmi));
+  const mpos = ((mp - 8) / 32) * 100;
+  document.getElementById('bmiMarker').style.left = mpos + '%';
+
+  document.getElementById('resultBox').innerHTML =
+    '<div class="result-card ' + cardCls + '"><h5>当前 BMI</h5><div class="val">' + bmi.toFixed(1) + ' kg/m²</div><div class="sub">' + bc + '</div></div>' +
+    '<div class="result-card"><h5>基础代谢率 (BMR)</h5><div class="val">' + Math.round(bmr) + ' kcal/天</div><div class="sub">Mifflin-St Jeor 公式</div></div>' +
+    '<div class="result-card"><h5>维持热量</h5><div class="val">' + maint + ' kcal/天</div><div class="sub">BMR × ' + act.toFixed(3) + '</div></div>' +
+    '<div class="result-card"><h5>住院起始热量</h5><div class="val">' + scl + ' - ' + scl2 + ' kcal/天</div><div class="sub">≈ 安素 ' + cupsLow + ' - ' + cupsHigh + ' 杯/天</div></div>' +
+    '<div class="result-card"><h5>增重期热量目标</h5><div class="val">' + gcl + ' - ' + gcl2 + ' kcal/天</div><div class="sub">维持 + 500-1000 kcal 盈余</div></div>' +
+    '<div class="result-card"><h5>目标体重 (BMI 18.5)</h5><div class="val">' + tw.toFixed(1) + ' kg</div><div class="sub">需增重 ' + wtg.toFixed(1) + ' kg | 预计 ' + wl + ' - ' + wh + ' 周</div></div>';
+}
+</script>
